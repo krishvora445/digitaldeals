@@ -1,0 +1,235 @@
+/* ==========================================================
+   NAVBAR — Fully custom, zero Bootstrap
+   ========================================================== */
+
+.dd-nav {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 9000 !important;
+  height: 70px !important;
+  display: flex !important;
+  align-items: center !important;
+  background: transparent !important;
+  transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease !important;
+}
+
+.dd-nav--solid {
+  background: rgba(10, 10, 11, 0.85) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.06) !important;
+}
+
+.dd-nav__container {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  gap: 20px !important;
+}
+
+/* Brand */
+.dd-nav__brand {
+  font-family: var(--font-display) !important;
+  font-size: 1.4rem !important;
+  font-weight: 800 !important;
+  color: var(--text-primary) !important;
+  text-decoration: none !important;
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  letter-spacing: -0.03em !important;
+}
+.dd-nav__brand:hover { color: var(--text-primary) !important; }
+
+.dd-nav__brand-gold {
+  color: var(--accent) !important;
+}
+
+.dd-nav__dot {
+  width: 5px !important;
+  height: 5px !important;
+  background: var(--accent) !important;
+  border-radius: 50% !important;
+  margin-left: 2px !important;
+  margin-bottom: 12px !important;
+  box-shadow: 0 0 8px var(--accent-glow) !important;
+  animation: pulseGlow 3s ease-in-out infinite !important;
+}
+
+/* Search */
+.dd-nav__search {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: rgba(255,255,255,0.04) !important;
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 100px !important;
+  padding: 8px 16px !important;
+  flex: 0 1 300px !important;
+  margin-left: auto !important;
+  transition: border-color 0.3s ease !important;
+}
+
+.dd-nav__search:focus-within {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px var(--accent-glow) !important;
+}
+
+.dd-nav__search svg {
+  color: var(--text-muted) !important;
+  flex-shrink: 0 !important;
+}
+
+.dd-nav__search input {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  color: var(--text-primary) !important;
+  font-family: var(--font-body) !important;
+  font-size: 0.88rem !important;
+  width: 100% !important;
+  padding: 0 !important;
+}
+.dd-nav__search input::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Links */
+.dd-nav__links {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+.dd-nav__links a {
+  font-family: var(--font-body) !important;
+  font-weight: 500 !important;
+  font-size: 0.9rem !important;
+  color: var(--text-secondary) !important;
+  text-decoration: none !important;
+  padding: 8px 14px !important;
+  border-radius: var(--radius-sm) !important;
+  transition: color 0.2s ease, background 0.2s ease !important;
+  white-space: nowrap !important;
+  position: relative !important;
+}
+
+.dd-nav__links a:hover {
+  color: var(--text-primary) !important;
+  background: rgba(255,255,255,0.04) !important;
+}
+
+.dd-nav__links a::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 4px !important;
+  left: 14px !important;
+  right: 14px !important;
+  height: 1.5px !important;
+  background: var(--accent) !important;
+  transform: scaleX(0) !important;
+  transform-origin: right !important;
+  transition: transform 0.3s var(--ease-out) !important;
+}
+.dd-nav__links a:hover::after {
+  transform: scaleX(1) !important;
+  transform-origin: left !important;
+}
+
+/* Fix: btn-gold inside nav shouldn't have the underline */
+.dd-nav__links .btn-gold::after {
+  display: none !important;
+}
+.dd-nav__links .btn-gold {
+  margin-left: 8px !important;
+}
+
+/* Hamburger */
+.dd-nav__burger {
+  display: none !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  background: none !important;
+  border: none !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  z-index: 9002 !important;
+  margin-left: auto !important;
+}
+
+.dd-nav__burger span {
+  display: block !important;
+  width: 22px !important;
+  height: 2px !important;
+  background: var(--text-primary) !important;
+  border-radius: 2px !important;
+  transition: all 0.3s var(--ease-out) !important;
+  transform-origin: center !important;
+}
+
+.dd-nav__burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg) !important; }
+.dd-nav__burger--open span:nth-child(2) { opacity: 0 !important; }
+.dd-nav__burger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) !important; }
+
+/* Overlay */
+.dd-nav__overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(0,0,0,0.5) !important;
+  z-index: 8999 !important;
+}
+
+/* ---- MOBILE ---- */
+@media (max-width: 991px) {
+  .dd-nav__search {
+    display: none !important;
+  }
+
+  .dd-nav__burger {
+    display: flex !important;
+  }
+
+  .dd-nav__links {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    width: 260px !important;
+    height: 100vh !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    padding: 80px 20px 30px !important;
+    background: rgba(10, 10, 11, 0.97) !important;
+    backdrop-filter: blur(24px) !important;
+    border-left: 1px solid var(--glass-border) !important;
+    transform: translateX(100%) !important;
+    transition: transform 0.35s var(--ease-out) !important;
+    z-index: 9001 !important;
+    overflow-y: auto !important;
+  }
+
+  .dd-nav__links--open {
+    transform: translateX(0) !important;
+  }
+
+  .dd-nav__links a {
+    padding: 14px 0 !important;
+    border-bottom: 1px solid var(--glass-border) !important;
+    border-radius: 0 !important;
+    font-size: 1rem !important;
+  }
+  .dd-nav__links a::after { display: none !important; }
+
+  .dd-nav__links .btn-gold {
+    margin-left: 0 !important;
+    margin-top: 16px !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+}

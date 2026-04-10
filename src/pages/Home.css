@@ -1,0 +1,302 @@
+/* ==========================================================
+   HOME PAGE — OBSIDIAN LUXE
+   ========================================================== */
+
+/* ---- Section utility ---- */
+.dd-section {
+  padding: 80px 0 !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.dd-section__wrap {
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+}
+
+.dd-eyebrow {
+  display: inline-block !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--accent) !important;
+  margin-bottom: 8px !important;
+}
+
+.dd-section__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(1.8rem, 3vw, 2.6rem) !important;
+  margin-bottom: 40px !important;
+  letter-spacing: -0.03em !important;
+}
+
+/* ====== HERO ====== */
+.dd-hero {
+  position: relative !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  overflow: hidden !important;
+}
+
+.dd-hero__bg {
+  position: absolute !important;
+  inset: 0 !important;
+  background-size: cover !important;
+  background-position: center !important;
+  animation: heroZoom 25s ease-in-out infinite alternate !important;
+}
+
+.dd-hero__overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 10, 11, 0.94) 0%,
+    rgba(10, 10, 11, 0.75) 35%,
+    rgba(10, 10, 11, 0.45) 100%
+  ) !important;
+  z-index: 1 !important;
+}
+
+.dd-hero__content {
+  position: relative !important;
+  z-index: 2 !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 120px 24px 80px !important;
+  width: 100% !important;
+}
+
+.dd-hero__badge {
+  display: inline-block !important;
+  padding: 8px 20px !important;
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--accent) !important;
+  background: var(--accent-subtle) !important;
+  border: 1px solid rgba(232, 168, 56, 0.15) !important;
+  border-radius: 100px !important;
+  margin-bottom: 28px !important;
+  animation: fadeInUp 0.7s var(--ease-out) both !important;
+}
+
+.dd-hero__title {
+  font-family: var(--font-display) !important;
+  font-size: clamp(2.8rem, 6.5vw, 5rem) !important;
+  font-weight: 800 !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.04em !important;
+  color: var(--text-primary) !important;
+  margin-bottom: 24px !important;
+  max-width: 700px !important;
+  animation: fadeInUp 0.7s var(--ease-out) 0.1s both !important;
+}
+
+.dd-hero__accent {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.dd-hero__sub {
+  font-size: 1.1rem !important;
+  color: var(--text-secondary) !important;
+  max-width: 540px !important;
+  line-height: 1.7 !important;
+  margin-bottom: 36px !important;
+  animation: fadeInUp 0.7s var(--ease-out) 0.2s both !important;
+}
+
+.dd-hero__actions {
+  display: flex !important;
+  gap: 14px !important;
+  flex-wrap: wrap !important;
+  animation: fadeInUp 0.7s var(--ease-out) 0.3s both !important;
+}
+
+/* Scroll hint */
+.dd-hero__scroll {
+  position: absolute !important;
+  bottom: 32px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 3 !important;
+  width: 1px !important;
+  height: 50px !important;
+  overflow: hidden !important;
+}
+.dd-hero__scroll-line {
+  width: 1px !important;
+  height: 100% !important;
+  background: linear-gradient(to bottom, transparent, var(--accent)) !important;
+  animation: scrollLine 2s ease-in-out infinite !important;
+}
+
+/* ====== STATS ====== */
+.dd-stats {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+}
+
+.dd-stat {
+  padding: 40px 24px !important;
+  text-align: center !important;
+}
+
+.dd-stat__num {
+  display: block !important;
+  font-family: var(--font-display) !important;
+  font-size: 2.2rem !important;
+  font-weight: 800 !important;
+  color: var(--accent) !important;
+  margin-bottom: 6px !important;
+  letter-spacing: -0.02em !important;
+}
+
+.dd-stat__label {
+  color: var(--text-secondary) !important;
+  font-size: 0.9rem !important;
+}
+
+/* ====== FEATURED ====== */
+.dd-featured {
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr 1fr !important;
+  gap: 20px !important;
+}
+
+.dd-fcard {
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.dd-fcard__img-wrap {
+  position: relative !important;
+  height: 230px !important;
+  overflow: hidden !important;
+}
+
+.dd-fcard--lg .dd-fcard__img-wrap {
+  height: 310px !important;
+}
+
+.dd-fcard__img-wrap img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  transition: transform 0.6s var(--ease-out) !important;
+}
+
+.dd-fcard:hover .dd-fcard__img-wrap img {
+  transform: scale(1.08) !important;
+}
+
+.dd-fcard__badge {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  padding: 5px 14px !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: var(--text-inverse) !important;
+  background: var(--accent) !important;
+  border-radius: var(--radius-sm) !important;
+  box-shadow: 0 2px 8px var(--accent-glow) !important;
+}
+
+.dd-fcard__body {
+  padding: 20px !important;
+  flex: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.dd-fcard__body h3 {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 6px !important;
+}
+
+.dd-fcard__body p {
+  font-size: 0.88rem !important;
+  color: var(--text-secondary) !important;
+  margin-bottom: 16px !important;
+  flex: 1 !important;
+}
+
+.dd-fcard__foot {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+}
+
+.dd-fcard__price {
+  font-family: var(--font-display) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: var(--text-primary) !important;
+}
+
+/* ====== WHY US ====== */
+.dd-why {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 20px !important;
+}
+
+.dd-why__card {
+  padding: 36px 28px !important;
+  text-align: center !important;
+}
+
+.dd-why__icon {
+  font-size: 2rem !important;
+  margin-bottom: 16px !important;
+}
+
+.dd-why__card h4 {
+  font-family: var(--font-display) !important;
+  margin-bottom: 8px !important;
+}
+
+.dd-why__card p {
+  font-size: 0.9rem !important;
+  color: var(--text-secondary) !important;
+  margin: 0 auto !important;
+  max-width: 280px !important;
+}
+
+/* ====== Responsive ====== */
+@media (max-width: 991px) {
+  .dd-featured {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  .dd-fcard--lg {
+    grid-column: span 2 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .dd-stats { grid-template-columns: 1fr !important; }
+  .dd-featured { grid-template-columns: 1fr !important; }
+  .dd-fcard--lg { grid-column: span 1 !important; }
+  .dd-why { grid-template-columns: 1fr !important; }
+
+  .dd-hero__title {
+    font-size: clamp(2rem, 8vw, 3rem) !important;
+  }
+
+  .dd-section {
+    padding: 50px 0 !important;
+  }
+}
